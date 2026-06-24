@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sbura Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:    #0c1322;
+      --bg2:   #0e1828;
+      --card:  #141e2e;
+      --card2: #1a2840;
+      --teal:  #00c9b1;
+      --teal-dk: #00b09e;
+      --border: rgba(0,201,177,.15);
+      --text:  #fff;
+      --muted: rgba(255,255,255,.58);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); direction: rtl; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+    /* ════════ NAVBAR ════════ */
+    #navbar {
+      position: fixed; top: 0; inset-inline: 0; z-index: 900;
+      height: 66px;
+      background: rgba(12,19,34,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-circle {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), #0099aa);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 17px; color: #fff; flex-shrink: 0;
+    }
+    .logo-text span:first-child { display:block; font-weight:700; font-size:.98rem; color:#fff; }
+    .logo-text span:last-child  { display:block; font-weight:400; font-size:.76rem; color:var(--teal); }
+
+    .nav-links { display:flex; align-items:center; gap:28px; }
+    .nav-links a {
+      color: rgba(255,255,255,.75); font-size:.9rem; font-weight:500;
+      text-decoration:none; padding-bottom:3px;
+      border-bottom:2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color:var(--teal); border-bottom-color:var(--teal); }
+
+    .btn-teal {
+      background:var(--teal); color:#fff; border:none; border-radius:8px;
+      padding:9px 22px; font-family:'Cairo',sans-serif; font-weight:600;
+      font-size:.88rem; cursor:pointer; transition:background .2s,transform .2s;
+      text-decoration:none; display:inline-block;
+    }
+    .btn-teal:hover { background:var(--teal-dk); transform:translateY(-1px); }
+
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; background:none; border:none; }
+    .hamburger span { display:block; width:24px; height:2px; background:#fff; border-radius:2px; transition:.3s; }
+
+    .mobile-menu {
+      display:none; position:fixed; top:66px; inset-inline:0; z-index:800;
+      background:rgba(12,19,34,.98); padding:18px 6%;
+      flex-direction:column; gap:4px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a {
+      color:rgba(255,255,255,.8); font-size:.95rem; font-weight:500;
+      text-decoration:none; padding:10px 0;
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+    .mobile-menu a:hover { color:var(--teal); }
+
+    /* ════════ HERO ════════ */
+    #hero {
+      min-height:100vh; padding:100px 6% 70px;
+      display:flex; align-items:center;
+      background:linear-gradient(135deg,#0c1322 0%,#0d1e35 55%,#0f2040 100%);
+      position:relative; overflow:hidden;
+    }
+    #hero::before {
+      content:''; position:absolute; top:15%; left:4%;
+      width:350px; height:350px; border-radius:50%;
+      background:radial-gradient(circle,rgba(0,201,177,.07) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    #hero::after {
+      content:''; position:absolute; bottom:8%; right:6%;
+      width:220px; height:220px; border-radius:50%;
+      background:radial-gradient(circle,rgba(0,130,210,.07) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .hero-inner { display:flex; align-items:center; gap:48px; width:100%; flex-wrap:wrap; }
+    .hero-text { flex:1 1 300px; }
+    .hero-text h1 { font-size:clamp(1.8rem,3.8vw,2.8rem); font-weight:900; line-height:1.35; margin-bottom:18px; }
+    .hero-text h1 span { color:var(--teal); }
+    .hero-text p { color:var(--muted); font-size:.96rem; line-height:1.9; margin-bottom:30px; max-width:460px; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-outline {
+      background:transparent; color:var(--teal); border:2px solid var(--teal);
+      border-radius:8px; padding:9px 22px; font-family:'Cairo',sans-serif;
+      font-weight:600; font-size:.88rem; cursor:pointer; text-decoration:none;
+      transition:all .2s;
+    }
+    .btn-outline:hover { background:var(--teal); color:#fff; }
+
+    .hero-img-wrap { flex:1 1 300px; position:relative; }
+    .hero-img-wrap img { width:100%; height:420px; object-fit:cover; border-radius:16px; display:block; box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px var(--border); }
+    .hero-img-overlay { position:absolute; inset:0; border-radius:16px; background:linear-gradient(to right,rgba(12,19,34,.3) 0%,transparent 60%); }
+    .hero-badge {
+      position:absolute; bottom:18px; right:18px;
+      background:rgba(0,201,177,.92); border-radius:10px;
+      padding:8px 14px; display:flex; align-items:center; gap:8px;
+      box-shadow:0 4px 20px rgba(0,201,177,.4);
+    }
+    .hero-badge span { color:#fff; font-weight:700; font-size:.82rem; }
+
+    /* ════════ SECTION TITLES ════════ */
+    .sec-label {
+      display:inline-block; background:rgba(0,201,177,.12); color:var(--teal);
+      font-size:.8rem; font-weight:600; padding:5px 14px; border-radius:20px;
+      border:1px solid rgba(0,201,177,.25); margin-bottom:14px; letter-spacing:.5px;
+    }
+    .sec-title { font-size:clamp(1.4rem,2.5vw,1.9rem); font-weight:800; margin-bottom:10px; }
+    .sec-desc  { color:var(--muted); font-size:.93rem; line-height:1.8; max-width:560px; }
+    .sec-head-center { text-align:center; margin-bottom:52px; }
+    .sec-head-center .sec-desc { margin:0 auto; }
+    .underline-teal {
+      width:55px; height:3px; background:var(--teal); border-radius:2px; margin-top:12px;
+    }
+    .center .underline-teal { margin:12px auto 0; }
+
+    /* ════════ ABOUT ════════ */
+    #about { padding:90px 6%; background:var(--bg2); }
+    .about-inner { display:flex; gap:60px; align-items:center; flex-wrap:wrap; }
+    .about-img-wrap { flex:1 1 280px; position:relative; }
+    .about-img-wrap img { width:100%; height:380px; object-fit:cover; border-radius:16px; display:block; box-shadow:0 16px 50px rgba(0,0,0,.45); }
+    .about-img-tag {
+      position:absolute; bottom:-18px; left:24px;
+      background:var(--card2); border:1px solid var(--border);
+      border-radius:12px; padding:14px 20px;
+      display:flex; align-items:center; gap:12px;
+      box-shadow:0 8px 30px rgba(0,0,0,.4);
+    }
+    .about-img-tag .tag-num { font-size:1.6rem; font-weight:900; color:var(--teal); line-height:1; }
+    .about-img-tag .tag-lbl { font-size:.8rem; color:var(--muted); line-height:1.4; }
+    .about-text { flex:1 1 300px; padding-bottom:20px; }
+    .about-text .sec-desc { margin-bottom:24px; max-width:100%; }
+    .about-stats { display:flex; gap:28px; flex-wrap:wrap; margin-bottom:28px; }
+    .stat-item { text-align:center; }
+    .stat-item .num { font-size:1.8rem; font-weight:900; color:var(--teal); }
+    .stat-item .lbl { font-size:.8rem; color:var(--muted); margin-top:2px; }
+    .about-points { display:flex; flex-direction:column; gap:12px; }
+    .apoint { display:flex; align-items:flex-start; gap:10px; font-size:.9rem; color:rgba(255,255,255,.8); }
+    .apoint-icon { width:22px; height:22px; border-radius:50%; background:rgba(0,201,177,.15); flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+
+    /* ════════ WHY ════════ */
+    #why { padding:80px 6%; background:var(--bg); }
+    .why-grid { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+    .why-card {
+      flex:1 1 220px; max-width:280px;
+      background:linear-gradient(135deg,var(--card),var(--card2));
+      border:1px solid var(--border); border-radius:14px;
+      padding:30px 20px; text-align:center;
+      transition:transform .3s,box-shadow .3s;
+    }
+    .why-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,201,177,.2); border-color:rgba(0,201,177,.3); }
+    .why-icon { width:56px; height:56px; border-radius:50%; background:rgba(0,201,177,.12); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+    .why-card h3 { font-size:1rem; font-weight:700; margin-bottom:8px; }
+    .why-card p  { color:var(--muted); font-size:.84rem; line-height:1.8; }
+
+    /* ════════ SERVICES ════════ */
+    #services { padding:90px 6%; background:var(--bg2); }
+    .services-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px; max-width:1100px; margin:0 auto;
+    }
+    .srv-card {
+      background:linear-gradient(145deg,var(--card),var(--card2));
+      border:1px solid var(--border); border-radius:16px;
+      overflow:hidden; cursor:default;
+      transition:transform .3s,box-shadow .3s,border-color .3s;
+    }
+    .srv-card:hover { transform:translateY(-7px); box-shadow:0 18px 45px rgba(0,201,177,.22); border-color:rgba(0,201,177,.38); }
+    .srv-img { position:relative; height:150px; overflow:hidden; }
+    .srv-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+    .srv-card:hover .srv-img img { transform:scale(1.06); }
+    .srv-img-overlay { position:absolute; inset:0; background:rgba(10,17,32,.52); display:flex; align-items:center; justify-content:center; }
+    .srv-icon-wrap {
+      width:54px; height:54px; border-radius:50%;
+      background:rgba(0,201,177,.18); border:1.5px solid rgba(0,201,177,.45);
+      display:flex; align-items:center; justify-content:center;
+      transition:background .3s;
+    }
+    .srv-card:hover .srv-icon-wrap { background:rgba(0,201,177,.32); }
+    .srv-body { padding:14px 14px 16px; text-align:center; }
+    .srv-title { font-size:.9rem; font-weight:700; margin-bottom:4px; }
+    .srv-sub   { font-size:.77rem; color:var(--muted); line-height:1.5; }
+
+    /* ════════ PORTFOLIO ════════ */
+    #portfolio { padding:90px 6%; background:var(--bg); }
+    .port-filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px; justify-content:center; }
+    .pf-btn {
+      background:transparent; border:1.5px solid rgba(255,255,255,.15);
+      color:var(--muted); border-radius:22px; padding:7px 18px;
+      font-family:'Cairo',sans-serif; font-size:.84rem; font-weight:600;
+      cursor:pointer; transition:all .2s;
+    }
+    .pf-btn:hover, .pf-btn.active { background:var(--teal); border-color:var(--teal); color:#fff; }
+
+    .port-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:16px;
+    }
+    .port-card {
+      border-radius:12px; overflow:hidden; position:relative;
+      height:170px; cursor:pointer;
+      transition:transform .3s,box-shadow .3s;
+    }
+    .port-card:hover { transform:scale(1.03); box-shadow:0 12px 35px rgba(0,0,0,.55); }
+    .port-card img { width:100%; height:100%; object-fit:cover; display:block; }
+    .port-play {
+      position:absolute; top:10px; right:10px;
+      width:30px; height:30px; border-radius:50%;
+      background:rgba(0,201,177,.88);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .port-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to bottom,transparent 35%,rgba(0,0,0,.82) 100%);
+      display:flex; align-items:flex-end; padding:12px;
+      opacity:0; transition:opacity .3s;
+    }
+    .port-card:hover .port-overlay { opacity:1; }
+    .port-overlay span { font-size:.8rem; font-weight:600; }
+    .port-card .port-cat {
+      position:absolute; top:10px; left:10px;
+      background:rgba(0,201,177,.85); border-radius:6px;
+      padding:3px 9px; font-size:.7rem; font-weight:700;
+    }
+
+    /* ════════ CONTACT ════════ */
+    #contact { padding:90px 6%; background:var(--bg2); }
+    .contact-wrap { display:flex; gap:50px; flex-wrap:wrap; align-items:flex-start; max-width:1100px; margin:0 auto; }
+
+    .contact-left { flex:1 1 320px; }
+    .contact-left .sec-desc { margin-bottom:28px; }
+
+    .info-cards { display:flex; flex-direction:column; gap:16px; margin-bottom:32px; }
+    .info-card {
+      display:flex; align-items:center; gap:14px;
+      background:var(--card); border:1px solid var(--border);
+      border-radius:12px; padding:16px;
+    }
+    .info-card-icon {
+      width:46px; height:46px; border-radius:12px; flex-shrink:0;
+      background:rgba(0,201,177,.12);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .info-card-label { font-size:.75rem; color:var(--muted); margin-bottom:3px; }
+    .info-card-val   { font-size:.92rem; font-weight:600; }
+
+    .social-row { display:flex; gap:10px; flex-wrap:wrap; }
+    .social-link {
+      display:flex; align-items:center; gap:8px;
+      background:var(--card); border:1px solid var(--border);
+      border-radius:10px; padding:9px 16px;
+      text-decoration:none; color:#fff; font-size:.84rem; font-weight:600;
+      transition:all .2s;
+    }
+    .social-link:hover { border-color:var(--teal); color:var(--teal); }
+    .social-link svg { flex-shrink:0; }
+
+    .contact-right { flex:1 1 320px; }
+    .form-box {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:18px; padding:32px;
+    }
+    .form-box h3 { font-size:1.2rem; font-weight:700; margin-bottom:24px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    .form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+    .form-group label { font-size:.82rem; color:var(--muted); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background:#0c1322; border:1.5px solid rgba(255,255,255,.09);
+      border-radius:10px; color:var(--text);
+      padding:11px 14px; font-family:'Cairo',sans-serif; font-size:.88rem;
+      outline:none; direction:rtl; width:100%;
+      transition:border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color:var(--teal); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color:rgba(255,255,255,.25); }
+    .form-group select option { background:#141e2e; }
+    .form-group textarea { resize:vertical; }
+
+    .btn-submit-full {
+      width:100%; background:var(--teal); color:#fff; border:none;
+      border-radius:10px; padding:13px; font-family:'Cairo',sans-serif;
+      font-weight:700; font-size:1rem; cursor:pointer;
+      transition:background .2s,transform .2s;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .btn-submit-full:hover { background:var(--teal-dk); transform:translateY(-1px); }
+
+    .success-msg {
+      display:none; background:rgba(0,201,177,.13);
+      border:1px solid var(--teal); border-radius:10px;
+      padding:13px 16px; color:var(--teal); font-weight:600;
+      margin-bottom:16px; text-align:center;
+    }
+    .success-msg.show { display:block; }
+
+    /* ════════ FOOTER ════════ */
+    footer { background:#08101e; padding:50px 6% 28px; border-top:1px solid rgba(255,255,255,.05); }
+    .footer-grid { display:flex; gap:40px; flex-wrap:wrap; margin-bottom:36px; }
+    .footer-brand { flex:1 1 220px; }
+    .footer-brand p { color:var(--muted); font-size:.84rem; line-height:1.85; max-width:250px; margin-top:14px; }
+    .footer-col { flex:1 1 140px; }
+    .footer-col h4 { font-size:.95rem; font-weight:700; margin-bottom:16px; color:#fff; }
+    .footer-col a { display:block; color:var(--muted); font-size:.86rem; text-decoration:none; margin-bottom:10px; transition:color .2s; }
+    .footer-col a:hover { color:var(--teal); }
+    .footer-socials { display:flex; gap:10px; flex-wrap:wrap; }
+    .fsoc {
+      width:40px; height:40px; border-radius:10px;
+      background:rgba(255,255,255,.07); color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; transition:all .2s; border:1px solid rgba(255,255,255,.07);
+      text-decoration:none;
+    }
+    .fsoc:hover { background:var(--teal); border-color:var(--teal); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.05); padding-top:22px; text-align:center; color:rgba(255,255,255,.28); font-size:.8rem; }
+
+    /* ════════ FABs ════════ */
+    .fab-wa {
+      position:fixed; bottom:24px; left:24px;
+      width:56px; height:56px; border-radius:50%;
+      background:#25D366; display:flex; align-items:center; justify-content:center;
+      cursor:pointer; z-index:999; border:none;
+      box-shadow:0 4px 18px rgba(37,211,102,.45);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .fab-wa:hover { transform:scale(1.1); box-shadow:0 6px 25px rgba(37,211,102,.6); }
+    .fab-wa-label {
+      position:fixed; bottom:34px; left:90px;
+      background:#25D366; color:#fff; font-family:'Cairo',sans-serif;
+      font-weight:700; font-size:.82rem; padding:6px 14px; border-radius:20px;
+      white-space:nowrap; opacity:0; transition:opacity .2s; pointer-events:none;
+      box-shadow:0 4px 14px rgba(0,0,0,.3);
+    }
+    .fab-wa:hover ~ .fab-wa-label { opacity:1; }
+
+    /* ════════ RESPONSIVE ════════ */
+    @media (max-width:768px) {
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .hero-text h1 { font-size:1.7rem; }
+      .hero-img-wrap img { height:260px; }
+      .form-row { grid-template-columns:1fr; }
+      .about-stats { gap:20px; }
+      .footer-grid { flex-direction:column; gap:26px; }
+      .contact-wrap { gap:34px; }
+    }
+    @media (max-width:480px) {
+      .services-grid { grid-template-columns:1fr 1fr; }
+      .port-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav id="navbar">
+  <a class="logo" href="#hero">
+    <div class="logo-circle">S</div>
+    <div class="logo-text"><span>Sbura</span><span>Media</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#hero"      class="active" data-nav="hero">الرئيسية</a>
+    <a href="#about"     data-nav="about">من نحن</a>
+    <a href="#services"  data-nav="services">خدماتنا</a>
+    <a href="#portfolio" data-nav="portfolio">أعمالنا</a>
+    <a href="#contact"   data-nav="contact">تواصل معنا</a>
+    <a href="#contact" class="btn-teal" style="border-bottom:none;">طلب تسعير</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero"      onclick="closeMobile()">الرئيسية</a>
+  <a href="#about"     onclick="closeMobile()">من نحن</a>
+  <a href="#services"  onclick="closeMobile()">خدماتنا</a>
+  <a href="#portfolio" onclick="closeMobile()">أعمالنا</a>
+  <a href="#contact"   onclick="closeMobile()">تواصل معنا</a>
+  <a href="#contact"   onclick="closeMobile()" style="color:var(--teal);font-weight:700;">طلب تسعير ←</a>
+</div>
+
+<!-- ════════ HERO ════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="sec-label">✦ Sbura Media</div>
+      <h1>إبداع بلا حدود،<br>محتوى <span>يلهم العالم.</span></h1>
+      <p>شريكك الاستراتيجي في الإنتاج الفني وتصوير المحتوى الاحترافي — نحوّل أفكارك إلى محتوى مؤثر يترك بصمة حقيقية.</p>
+      <div class="hero-btns">
+        <a href="#portfolio" class="btn-teal">اكتشف أعمالنا</a>
+        <a href="#contact"   class="btn-outline">طلب تسعير</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=900&q=80" alt="مصوّر احترافي" />
+      <div class="hero-img-overlay"></div>
+      <div class="hero-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>+100 مشروع ناجح</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ABOUT ════════ -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" alt="فريق Sbura Media" />
+      <div class="about-img-tag">
+        <div class="tag-num">٥+</div>
+        <div class="tag-lbl">سنوات<br>خبرة</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="sec-label">من نحن</div>
+      <h2 class="sec-title">نصنع المحتوى الذي يُحدث الفرق</h2>
+      <div class="underline-teal" style="margin-bottom:20px;"></div>
+      <p class="sec-desc">
+        Sbura Media فريق إبداعي متخصص في إنتاج المحتوى البصري الاحترافي — من التصوير الفوتوغرافي والفيديو إلى المونتاج وإدارة المحتوى. نعمل مع العلامات التجارية والمطاعم والشركات لتقديم محتوى يعكس هويتهم ويصل لجمهورهم.
+      </p>
+      <div class="about-stats">
+        <div class="stat-item"><div class="num">+100</div><div class="lbl">مشروع منجز</div></div>
+        <div class="stat-item"><div class="num">+50</div><div class="lbl">عميل راضٍ</div></div>
+        <div class="stat-item"><div class="num">٥+</div><div class="lbl">سنوات خبرة</div></div>
+        <div class="stat-item"><div class="num">٧</div><div class="lbl">خدمات متكاملة</div></div>
+      </div>
+      <div class="about-points">
+        <div class="apoint">
+          <div class="apoint-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          فريق متخصص من المصورين والمونتيرين ومديري المحتوى
+        </div>
+        <div class="apoint">
+          <div class="apoint-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          معدات تصوير احترافية وأحدث تقنيات الإنتاج
+        </div>
+        <div class="apoint">
+          <div class="apoint-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          تسليم في الموعد المتفق عليه مع ضمان الجودة
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ WHY ════════ -->
+<section id="why">
+  <div class="sec-head-center center">
+    <div class="sec-label" style="display:inline-block;">لماذا نحن؟</div>
+    <h2 class="sec-title">لماذا <span style="color:var(--teal);">Sbura Media</span>؟</h2>
+    <div class="underline-teal"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3>السرعة والالتزام</h3>
+      <p>التزام فعلي بالمواعيد المتفق عليها دون المساومة على الجودة.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+      </div>
+      <h3>الإبداع</h3>
+      <p>أفضل المواهب المحترفة لإنتاج محتوى يتميز ويصل لأوسع جمهور.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3>الاحترافية</h3>
+      <p>منظومة تكنولوجية متكاملة للإنتاج الفني والمحتوى الاحترافي بأعلى المعايير.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h3>فريق متكامل</h3>
+      <p>مصورون، مونتيرون، ومديرو محتوى تحت سقف واحد لخدمة شاملة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SERVICES ════════ -->
+<section id="services">
+  <div class="sec-head-center center">
+    <div class="sec-label" style="display:inline-block;">خدماتنا</div>
+    <h2 class="sec-title">ما نقدّمه لك</h2>
+    <div class="underline-teal"></div>
+    <p class="sec-desc" style="margin-top:12px;">باقة متكاملة من خدمات المحتوى البصري لكل احتياجاتك</p>
+  </div>
+  <div class="services-grid">
+
+    <!-- التصوير -->
+    <div class="srv-card">
+      <div class="srv-img">
+        <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=400&q=80" alt="التصوير" />
+        <div class="srv-img-overlay">
+          <div class="srv-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="srv-body">
+        <div class="srv-title">التصوير</div>
+        <div class="srv-sub">تصوير احترافي بأعلى جودة لكل المناسبات</div>
+      </div>
+    </div>
+
+    <!-- إنتاج الفيديو -->
+    <div class="srv-card">
+      <div class="srv-img">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=80" alt="إنتاج الفيديو" />
+        <div class="srv-img-overlay">
+          <div class="srv-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="srv-body">
+        <div class="srv-title">إنتاج الفيديو</div>
+        <div class="srv-sub">إنتاج فيديو إبداعي لعلامتك التجارية</div>
+      </div>
+    </div>
+
+    <!-- المونتاج -->
+    <div class="srv-card">
+      <div class="srv-img">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=400&q=80" alt="المونتاج" />
+        <div class="srv-img-overlay">
+          <div class="srv-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="srv-body">
+        <div class="srv-title">المونتاج</div>
+        <div class="srv-sub">مونتاج احترافي بمؤثرات وانتقالات مميزة</div>
+      </div>
+    </div>
+
+    <!-- إدارة المحتوى -->
+    <div class="srv-card">
+      <div class="srv-img">
+        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=400&q=80" alt="إدارة المحتوى" />
+        <div class="srv-img-overlay">
+          <div class="srv-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="srv-body">
+        <div class="srv-title">إدارة / توجيه المحتوى</div>
+        <div class="srv-sub">استراتيجية محتوى شاملة لمنصاتك الرقمية</div>
+      </div>
+    </div>
+
+    <!-- تصوير المنتجات -->
+    <div class="srv-card">
+      <div class="srv-img">
+        <img src="https://images.unsplash.com/photo-1547516823-0d0a8d0c7c03?w=400&q=80" alt="تصوير المنتجات" />
+        <div class="srv-img-overlay">
+          <div class="srv-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="srv-body">
+        <div class="srv-title">تصوير المنتجات</div>
+        <div class="srv-sub">صور احترافية تبرز جمال منتجاتك وتزيد مبيعاتك</div>
+      </div>
+    </div>
+
+    <!-- مقاهي ومطاعم -->
+    <div class="srv-card">
+      <div class="srv-img">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80" alt="محتوى المقاهي والمطاعم" />
+        <div class="srv-img-overlay">
+          <div class="srv-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="srv-body">
+        <div class="srv-title">محتوى المقاهي والمطاعم</div>
+        <div class="srv-sub">محتوى شهي يشجع الزبائن على الزيارة</div>
+      </div>
+    </div>
+
+    <!-- شركات ومصانع -->
+    <div class="srv-card">
+      <div class="srv-img">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80" alt="محتوى الشركات والمصانع" />
+        <div class="srv-img-overlay">
+          <div class="srv-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="srv-body">
+        <div class="srv-title">محتوى الشركات والمصانع</div>
+        <div class="srv-sub">تصوير يعكس احترافية شركتك ومشاريعك</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ PORTFOLIO ════════ -->
+<section id="portfolio">
+  <div class="sec-head-center center">
+    <div class="sec-label" style="display:inline-block;">أعمالنا</div>
+    <h2 class="sec-title">معرض الأعمال</h2>
+    <div class="underline-teal"></div>
+    <p class="sec-desc" style="margin-top:12px;">نماذج من أعمالنا المميزة مع عملائنا</p>
+  </div>
+  <div class="port-filters">
+    <button class="pf-btn active" data-filter="all">الكل</button>
+    <button class="pf-btn" data-filter="food">مطاعم</button>
+    <button class="pf-btn" data-filter="product">منتجات</button>
+    <button class="pf-btn" data-filter="corporate">شركات</button>
+    <button class="pf-btn" data-filter="video">فيديو</button>
+  </div>
+  <div class="port-grid" id="portGrid"></div>
+</section>
+
+<!-- ════════ CONTACT ════════ -->
+<section id="contact">
+  <div class="sec-head-center center" style="margin-bottom:48px;">
+    <div class="sec-label" style="display:inline-block;">تواصل معنا</div>
+    <h2 class="sec-title">ابدأ مشروعك معنا</h2>
+    <div class="underline-teal"></div>
+    <p class="sec-desc" style="margin-top:12px;">أرسل لنا طلبك وسنتواصل معك في أقرب وقت</p>
+  </div>
+  <div class="contact-wrap">
+
+    <!-- Left info -->
+    <div class="contact-left">
+      <p class="sec-desc" style="margin-bottom:28px;">
+        هل لديك مشروع في ذهنك؟ نحن هنا لمساعدتك. تواصل معنا عبر أي من القنوات أدناه وسنرد عليك خلال 24 ساعة.
+      </p>
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.59a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="info-card-label">الهاتف / واتساب</div>
+            <div class="info-card-val">+966 5X XXX XXXX</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00c9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="info-card-label">البريد الإلكتروني</div>
+            <div class="info-card-val">info@sburamedia.com</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social links -->
+      <h4 style="font-size:.9rem;font-weight:700;margin-bottom:14px;color:rgba(255,255,255,.7);">تابعنا على</h4>
+      <div class="social-row">
+        <a href="#" class="social-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+        <a href="#" class="social-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.79a8.18 8.18 0 0 0 4.78 1.52V6.86a4.85 4.85 0 0 1-1.01-.17z"/></svg>
+          TikTok
+        </a>
+        <a href="#" class="social-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.5v-7l6.5 3.5z"/></svg>
+          YouTube
+        </a>
+        <a href="#" class="social-link" style="background:rgba(37,211,102,.1);border-color:rgba(37,211,102,.25);color:#25D366;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Right form -->
+    <div class="contact-right">
+      <div class="form-box">
+        <h3>📋 طلب تسعير أو تواصل</h3>
+        <div class="success-msg" id="successMsg">✅ تم إرسال طلبك بنجاح! سنتواصل معك قريبًا.</div>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="fname">الاسم</label>
+              <input type="text" id="fname" placeholder="اسمك الكريم" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="fphone">رقم الهاتف</label>
+              <input type="tel" id="fphone" placeholder="+966 5X XXX XXXX" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="femail">البريد الإلكتروني</label>
+            <input type="email" id="femail" placeholder="example@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="fservice">نوع الخدمة المطلوبة</label>
+            <select id="fservice">
+              <option value="">اختر الخدمة...</option>
+              <option>التصوير</option>
+              <option>إنتاج الفيديو</option>
+              <option>المونتاج</option>
+              <option>إدارة / توجيه المحتوى</option>
+              <option>تصوير المنتجات</option>
+              <option>محتوى للمقاهي والمطاعم</option>
+              <option>محتوى للشركات والمصانع</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fmsg">تفاصيل المشروع</label>
+            <textarea id="fmsg" rows="4" placeholder="اكتب تفاصيل مشروعك..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            إرسال الطلب
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#hero">
+        <div class="logo-circle">S</div>
+        <div class="logo-text"><span>Sbura</span><span>Media</span></div>
+      </a>
+      <p>شبكة متكاملة لخدمات المحتوى البصري — الإنتاج الرقمي والتصوير الاحترافي.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <a href="#hero">الرئيسية</a>
+      <a href="#about">من نحن</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#portfolio">أعمالنا</a>
+      <a href="#contact">تواصل معنا</a>
+    </div>
+    <div class="footer-col">
+      <h4>خدماتنا</h4>
+      <a href="#services">التصوير</a>
+      <a href="#services">إنتاج الفيديو</a>
+      <a href="#services">المونتاج</a>
+      <a href="#services">تصوير المنتجات</a>
+      <a href="#services">محتوى المطاعم</a>
+    </div>
+    <div class="footer-col">
+      <h4>تابعنا</h4>
+      <div class="footer-socials">
+        <a href="#" class="fsoc" aria-label="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="fsoc" aria-label="TikTok">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.79a8.18 8.18 0 0 0 4.78 1.52V6.86a4.85 4.85 0 0 1-1.01-.17z"/></svg>
+        </a>
+        <a href="#" class="fsoc" aria-label="YouTube">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.5v-7l6.5 3.5z"/></svg>
+        </a>
+        <a href="#" class="fsoc" aria-label="WhatsApp" style="background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.3);color:#25D366;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">من صنع Sbura Media &copy; <span id="yr"></span></div>
+</footer>
+
+<!-- ════════ WhatsApp FAB ════════ -->
+<button class="fab-wa" aria-label="تواصل عبر واتساب" onclick="window.open('https://wa.me/966500000000','_blank')">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</button>
+<div class="fab-wa-label">تواصل عبر واتساب</div>
+
+<!-- ════════ JS ════════ -->
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // active nav
+  const sections = ['hero','about','why','services','portfolio','contact'];
+  const navAs = document.querySelectorAll('.nav-links a[data-nav]');
+  window.addEventListener('scroll', () => {
+    let cur = 'hero';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 80) cur = id;
+    });
+    navAs.forEach(a => a.classList.toggle('active', a.dataset.nav === cur));
+  }, { passive: true });
+
+  // portfolio data
+  const PORT = [
+    { src:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80', label:'حملة مطعم شهير', cat:'food' },
+    { src:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80', label:'تصوير داخلي للمطعم', cat:'food' },
+    { src:'https://images.unsplash.com/photo-1547516823-0d0a8d0c7c03?w=500&q=80', label:'تصوير عطور راقية', cat:'product' },
+    { src:'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=500&q=80', label:'تصوير منتجات تجميل', cat:'product' },
+    { src:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&q=80', label:'تصوير مقر شركة', cat:'corporate' },
+    { src:'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?w=500&q=80', label:'إنتاج فيديو احترافي', cat:'video' },
+    { src:'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=500&q=80', label:'فيلم وثائقي', cat:'video' },
+    { src:'https://images.unsplash.com/photo-1515235141432-cba9a0b60ca0?w=500&q=80', label:'حملة شركة أغذية', cat:'corporate' },
+    { src:'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=500&q=80', label:'تصوير إعلاني', cat:'video' },
+    { src:'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&q=80', label:'تصوير طعام احترافي', cat:'food' },
+    { src:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&q=80', label:'تصوير مشروع تجاري', cat:'corporate' },
+    { src:'https://images.unsplash.com/photo-1435575653489-b0873ec954e2?w=500&q=80', label:'تصوير منتجات', cat:'product' },
+  ];
+
+  const grid = document.getElementById('portGrid');
+  let activeFilter = 'all';
+
+  function renderPort() {
+    grid.innerHTML = '';
+    PORT.filter(p => activeFilter === 'all' || p.cat === activeFilter).forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'port-card';
+      const catMap = { food:'مطاعم', product:'منتجات', corporate:'شركات', video:'فيديو' };
+      card.innerHTML = `
+        <img src="${p.src}" alt="${p.label}" loading="lazy"/>
+        ${p.cat === 'video' ? `<div class="port-play"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>` : ''}
+        <div class="port-cat">${catMap[p.cat]}</div>
+        <div class="port-overlay"><span>${p.label}</span></div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll('.pf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderPort();
+    });
+  });
+  renderPort();
+
+  // contact form
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const msg = document.getElementById('successMsg');
+    msg.classList.add('show');
+    this.reset();
+    setTimeout(() => msg.classList.remove('show'), 4000);
+  });
+</script>
+</body>
+</html>
